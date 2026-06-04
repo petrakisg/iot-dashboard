@@ -1,0 +1,15 @@
+# Εξαρτήσεις
+node_modules/
+
+# Βάση Δεδομένων (επειδή θα φτιάχνεται αυτόματα από το seed)
+iot_database.sqlite
+
+# Περιβάλλον και Logs
+.env
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Mac/Windows OS files
+.DS_Store
+Thumbs.db
