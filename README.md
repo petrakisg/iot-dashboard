@@ -96,6 +96,25 @@ assignment_2814/
 
 ---
 
+## Screenshots (Εικόνες Εφαρμογής)
+
+### 1. Κεντρικός Πίνακας Ελέγχου (Dashboard)
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Ιστορικό Μετρήσεων (Γράφημα)
+![Ιστορικό](screenshots/history.png)
+
+### 3. Διαχείριση Συστήματος - Αισθητήρες (Admin)
+![Διαχείριση Αισθητήρων](screenshots/admin_sensors.png)
+
+### 4. Διαχείριση Συστήματος - Χρήστες (Admin)
+![Διαχείριση Χρηστών](screenshots/admin_users.png)
+
+### 5. Σελίδα Σύνδεσης (Login)
+![Σελίδα Σύνδεσης](screenshots/login.png)
+
+---
+
 ## Περισσότερα
 
 Για αναλυτική τεκμηρίωση (ΒΔ, API endpoints, αρχιτεκτονικές αποφάσεις, δυσκολίες), δείτε το αρχείο **[DOCUMENTATION.md](DOCUMENTATION.md)**.
