@@ -1,149 +1,136 @@
-# IoT Dashboard - Εργασία Εξαμήνου
+# IoT Web Application Dashboard
 
-**Μάθημα:** Ανάπτυξη Εφαρμογών Ιστού και Βάσεων Δεδομένων  
-**Εξάμηνο:** 8ο - Πληροφορικής & Τηλεπικοινωνιών, Πανεπιστήμιο Ιωαννίνων  
-**Αριθμός Μητρώου:** 2814  
+![React](https://img.shields.io/badge/Frontend-React-61DAFB.svg)
+![Node.js](https://img.shields.io/badge/Backend-Node.js-339933.svg)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57.svg)
 
----
+> **Academic Context**: This project was developed as an assignment for the **"Web and Database Applications Development"** course (8th Semester, Spring 2026) at the Department of Informatics and Telecommunications (Dit-Uoi), University of Ioannina.
 
-## Περιγραφή
-
-Full-stack web εφαρμογή για τη διαχείριση και παρακολούθηση αισθητήρων IoT.  
-Περιλαμβάνει REST API (Node.js/Express), React frontend (Vite) και SQLite βάση δεδομένων.
-
-**Κύρια χαρακτηριστικά:**
-- Αυθεντικοποίηση JWT με ρόλους (admin/user)
-- Dashboard με real-time ανανέωση, κάρτες σύνοψης και γραφήματα
-- Ιστορικό μετρήσεων με γράφημα χρονοσειράς και φίλτρα χρόνου
-- CRUD αισθητήρων & χρηστών (μόνο admin)
-- Webhook endpoint για εξωτερικούς αισθητήρες (π.χ. ESP32)
-- Προσομοιωτής αισθητήρα για δοκιμές
+This repository contains a full-stack web application designed to monitor and manage IoT sensor networks. The architecture is split into a React-based frontend and a Node.js/Express backend that utilizes an SQLite database. It features secure user authentication, role-based access control, and real-time data visualization.
 
 ---
 
-## Γρήγορη Εκκίνηση
+## 📖 About the Project
 
-### Προαπαιτούμενα
-- [Node.js](https://nodejs.org/) (v18+)
+This IoT Dashboard is a complete web application implementing modern full-stack development practices:
 
-### Εγκατάσταση (μόνο πρώτη φορά)
+- **Secure Authentication**: User login with bcrypt-hashed passwords and session management.
+- **Role-Based Access Control (RBAC)**: Two user roles (`admin` and `user`) with different permission levels. Admins can manage users and sensors; standard users have read-only access.
+- **Real-Time Data Visualization**: Interactive charts displaying sensor telemetry (temperature, humidity) with historical data views.
+- **Sensor Management**: Admin panel for creating, editing, and deleting IoT sensor devices and their measurement categories.
+- **Sensor Simulator**: A built-in Node.js script (`sensor_simulator.js`) that generates realistic sensor telemetry for testing without physical hardware.
+- **One-Click Launch**: A Windows batch script (`start_app.bat`) to start both frontend and backend simultaneously.
+
+---
+
+## 🖼️ Application Screenshots
+
+### Login Screen
+<p align="center">
+  <img src="./screenshots/login.png" alt="Login Screen" width="60%">
+</p>
+
+### Main Dashboard
+<p align="center">
+  <img src="./screenshots/dashboard.png" alt="Dashboard" width="85%">
+</p>
+
+### Sensor History
+<p align="center">
+  <img src="./screenshots/history.png" alt="Sensor History" width="85%">
+</p>
+
+### Admin: User Management
+<p align="center">
+  <img src="./screenshots/admin_users.png" alt="Admin Users" width="85%">
+</p>
+
+### Admin: Sensor Management
+<p align="center">
+  <img src="./screenshots/admin_sensors.png" alt="Admin Sensors" width="85%">
+</p>
+
+---
+
+## 📂 Repository Structure
+
+```text
+Web-App-Assignment/
+├── backend/                    # Node.js backend server and database
+│   ├── server.js               # Express.js API server
+│   ├── database.js             # SQLite database initialization and queries
+│   ├── sensor_simulator.js     # Script to simulate sensor data
+│   └── iot_database.sqlite     # SQLite database file
+├── frontend/                   # React frontend application (Vite)
+│   ├── src/                    # React components and pages
+│   └── package.json            # Frontend dependencies
+├── screenshots/                # Application UI screenshots
+├── seed_data.sql               # Initial database schema and seed data
+└── start_app.bat               # Windows batch script to launch the stack
+```
+
+## 📄 File Descriptions
+
+| Directory / File | Description |
+| :--- | :--- |
+| **`backend/`** | Contains the Express.js server (`server.js`), database interaction logic (`database.js`), and a script to simulate incoming sensor telemetry (`sensor_simulator.js`). It manages RESTful API endpoints for user authentication and data retrieval. |
+| **`frontend/`** | The React application built with Vite. It includes the user interface for the main dashboard, historical data charts, and admin panels for user and sensor management. |
+| **`screenshots/`** | Visual demonstrations of the application in action, showing the login screen, dashboard, sensor history, and admin panels. |
+| **`seed_data.sql`** | SQL script used to bootstrap the SQLite database (`iot_database.sqlite`) with initial tables (Users, Sensors, Readings, Categories, Measurements) and default accounts. |
+| **`start_app.bat`** | A convenient batch script that concurrently installs dependencies (if missing) and starts both the frontend development server and the backend API on Windows. |
+
+---
+
+## ⚙️ Setup & Execution
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v16+) installed.
+
+### Quick Start (Windows)
+Simply run the provided batch script to launch both ends of the application simultaneously:
+```cmd
+start_app.bat
+```
+
+### Manual Start
+If you prefer to start the services manually or are on a non-Windows OS:
+
+**1. Start the Backend:**
 ```bash
-cd backend && npm install
-cd ../frontend && npm install
-```
-
-### Εκκίνηση (Windows)
-```
-Διπλό κλικ στο start_app.bat
-```
-
-### Χειροκίνητη Εκκίνηση
-```bash
-# Terminal 1 — Backend (http://localhost:5000)
 cd backend
+npm install
 node server.js
-
-# Terminal 2 — Frontend (http://localhost:5173)
-cd frontend
-npm run dev
-
-# Terminal 3 — Simulator (προαιρετικό)
-cd backend
-node sensor_simulator.js
 ```
+*The API will run on `http://localhost:5000`.*
 
----
-
-## Προσομοιωτής Αισθητήρα (Sensor Simulator)
-
-Για να δοκιμάσετε την εφαρμογή με "ζωντανά" δεδομένα χωρίς να χρειάζεστε πραγματική συσκευή IoT (π.χ. ESP32), μπορείτε να τρέξετε τον ενσωματωμένο προσομοιωτή (βρίσκεται στο αρχείο `backend/sensor_simulator.js`).
-
-**Πώς να τον ξεκινήσετε:**
-Ανοίξτε ένα νέο τερματικό και τρέξτε:
+**2. Start the Frontend:**
+Open a new terminal window:
 ```bash
-cd backend
-node sensor_simulator.js
+cd frontend
+npm install
+npm run dev
 ```
+*The React app will be accessible at `http://localhost:5173`.*
 
-**Τι ακριβώς κάνει:**
-- Στέλνει αυτόματα νέες, ρεαλιστικές μετρήσεις (Θερμοκρασία ±0.5°C, Υγρασία ±2%) στο backend **κάθε 5 δευτερόλεπτα**.
-- Αν έχετε ανοιχτό το Dashboard της εφαρμογής, θα βλέπετε τα δεδομένα και τα γραφήματα να ανανεώνονται **ζωντανά**, προσομοιώνοντας τέλεια μια πραγματική συσκευή.
+### Demo Accounts
 
----
-
-## Λογαριασμοί Demo
-
-| Username | Password | Ρόλος |
-|---|---|---|
-| `admin` | `admin123` | Admin (πλήρης πρόσβαση) |
-| `user1` | `user123` | User (Dashboard & Ιστορικό) |
+| Username | Password | Role |
+| :--- | :--- | :--- |
+| `admin` | `admin123` | Administrator (full access) |
+| `user1` | `user123` | Standard User (read-only) |
 
 ---
 
-## Τεχνολογίες
+## 👨‍💻 Author
 
-| Κατηγορία | Τεχνολογία |
-|---|---|
-| Backend | Node.js, Express.js, SQLite3, JWT, bcrypt |
-| Frontend | React 19, Vite, Recharts, Axios, Lucide Icons |
-| Database | SQLite (file-based) |
+This project was developed at the **Department of Informatics and Telecommunications, University of Ioannina (Arta, Greece)**.
+
+- **George Petrakis** (petrakisgeorge@icloud.com)
 
 ---
 
-## Δομή Project
+## 📜 License
 
-```
-assignment_2814/
-├── DOCUMENTATION.md      # Πλήρης τεκμηρίωση
-├── README.md             # Αυτό το αρχείο
-├── start_app.bat         # Script εκκίνησης (Windows)
-├── seed_data.sql         # SQL schema & seed data
-├── backend/              # REST API Server
-│   ├── server.js         # Express API endpoints
-│   ├── database.js       # SQLite αρχικοποίηση
-│   └── sensor_simulator.js
-└── frontend/             # React SPA
-    └── src/
-        ├── App.jsx       # Routing & Layout
-        ├── pages/        # Dashboard, History, Admin, Login
-        ├── components/   # Sidebar, Header
-        ├── contexts/     # AuthContext
-        └── api/          # Axios client
-```
+This project is licensed under the [MIT License](LICENSE).
 
----
-
-## Screenshots (Εικόνες Εφαρμογής)
-
-### 1. Κεντρικός Πίνακας Ελέγχου (Dashboard)
-![Dashboard](screenshots/dashboard.png)
-
-### 2. Ιστορικό Μετρήσεων (Γράφημα)
-![Ιστορικό](screenshots/history.png)
-
-### 3. Διαχείριση Συστήματος - Αισθητήρες (Admin)
-![Διαχείριση Αισθητήρων](screenshots/admin_sensors.png)
-
-### 4. Διαχείριση Συστήματος - Χρήστες (Admin)
-![Διαχείριση Χρηστών](screenshots/admin_users.png)
-
-### 5. Σελίδα Σύνδεσης (Login)
-![Σελίδα Σύνδεσης](screenshots/login.png)
-
----
-
-## Περισσότερα
-
-Για αναλυτική τεκμηρίωση (ΒΔ, API endpoints, αρχιτεκτονικές αποφάσεις, δυσκολίες), δείτε το αρχείο **[DOCUMENTATION.md](DOCUMENTATION.md)**.
-
----
-
-## Άδεια Χρήσης & Πνευματικά Δικαιώματα
-
-Το παρόν έργο αποτελεί ακαδημαϊκή εργασία του τμήματος Πληροφορικής & Τηλεπικοινωνιών του Πανεπιστημίου Ιωαννίνων. 
-Ο πηγαίος κώδικας διατίθεται υπό την άδεια ανοιχτού κώδικα **[MIT License](LICENSE)**.
-
-**Copyright (c) 2026 - Πετράκης Γεώργιος (ΑΜ: 2814)**
-
-Επιτρέπεται ελεύθερα σε οποιοδήποτε πρόσωπο αποκτά αντίγραφο αυτού του λογισμικού, να το χρησιμοποιεί, να το τροποποιεί και να το διανέμει, υπό την προϋπόθεση ότι συμπεριλαμβάνεται η παραπάνω ειδοποίηση πνευματικών δικαιωμάτων.
-
+*University of Ioannina - Department of Informatics and Telecommunications (Arta, Greece)*
